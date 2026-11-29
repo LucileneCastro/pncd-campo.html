@@ -621,7 +621,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'pncd_campo_pb_v2';
+    const STORAGE_KEY = 'pncd_campo_pb_v3';
     let fallbackMemoryString = null;
     let usingMemoryFallback = false;
     let isSavingMicroarea = false;
@@ -1488,13 +1488,12 @@
         ].join(';');
       });
 
-      const csv = '﻿' + [headers.join(';'), ...rows].join('
-');
+      const csv = '\ufeff' + [headers.join(';'), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `pncd_campo_pb_ciclo_${state.config.ciclo}.csv`;
+      a.download = `pncd_campo_pb_v3_ciclo_${state.config.ciclo}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Arquivo CSV exportado!');
