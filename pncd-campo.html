@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#c89f48" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ACE PNCD" />
+  <title>ACE Campo - PNCD Pastos Bons</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fdfaf2;
+      --bg-sage: #edf6f1;
+      --gold-soft: #f8efd5;
+      --gold-border: #dec07c;
+      --gold-text: #5d4212;
+      --sage-text: #21543e;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(155deg, #f9f3e5 0%, #eef6f1 55%, #fbf5e4 100%);
+      color: #2e2414;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #d7be88;
+      border-radius: 9999px;
+    }
+
+    @keyframes toastSlide {
+      from {
+        transform: translate(-50%, 16px);
+        opacity: 0;
+      }
+      to {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+    }
+
+    .toast-slide {
+      animation: toastSlide 0.22s ease-out forwards;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body class="min-h-screen select-none pb-24 antialiased">
+
+  <!-- Container Principal Mobile-First -->
+  <div class="w-full max-w-lg mx-auto min-h-screen bg-[#fdfaf2] shadow-xl sm:border-x border-[#e6d5ad] flex flex-col relative">
+
+    <!-- ==================== CABEÇALHO SUPERIOR ==================== -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-[#f8efd5] via-[#fcf8ee] to-[#ecf5ef] border-b-2 border-[#dec07c] shadow-2xs">
+      <div class="px-3.5 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-[#f5e5b8] border border-[#cfa757] flex items-center justify-center shrink-0 shadow-2xs">
+            <svg class="w-5 h-5 text-[#6e4e14]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-sm sm:text-base font-black text-[#47320c] tracking-tight truncate">
+                ACE Campo • PNCD
+              </h1>
+              <span id="storage-badge" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#e5f2ea] text-[#22573f] border border-[#b4d6c3] shrink-0">
+                LOCAL
+              </span>
+            </div>
+            <p id="header-agente-sub" class="text-xs text-[#6e5830] font-medium truncate">
+              Pastos Bons - MA • Agente: Lena (ACE)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-online-mode" type="button" onclick="toggleOnlineMode()"
+            class="px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95 border shadow-2xs bg-[#f5e5b8] text-[#573e0f] border-[#cfa757]"
+            title="Alternar modo Online / Offline">
+            <span id="online-dot" class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+            <span id="online-label">Offline</span>
+          </button>
+
+          <button type="button" onclick="openBoletimModal()"
+            class="px-2.5 py-2 rounded-xl bg-[#fbf2d6] hover:bg-[#f3e3b4] active:scale-95 text-[#573e0f] border border-[#cfa757] text-xs font-extrabold flex items-center gap-1 transition shadow-2xs"
+            title="Configurar Agente ACE, Ciclo Bimestral e Boletim">
+            <svg class="w-4 h-4 text-[#8c6419]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+            </svg>
+            <span class="hidden sm:inline">ACE/Ciclo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Faixa de Contexto do Ciclo Bimestral e Semana -->
+      <button type="button" onclick="openBoletimModal()"
+        class="w-full bg-[#f4ead0]/90 hover:bg-[#ede0be] px-3.5 py-1.5 text-xs text-[#4f3b14] flex items-center justify-between border-t border-[#e5cf9c] text-left transition">
+        <span id="banner-local-info" class="font-bold truncate">PASTOS BONS • 001 - Centro</span>
+        <span id="banner-ciclo-info" class="font-extrabold bg-[#fffdf7] border border-[#d6b772] text-[#6d4e15] px-2 py-0.5 rounded-lg text-[11px] shrink-0 ml-2">
+          Ciclo 6 • Sem. 48
+        </span>
+      </button>
+    </header>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="flex-1 p-3.5 sm:p-4 space-y-4">
+
+      <!-- ==================== ABA 1: TERRITÓRIO ==================== -->
+      <section id="tab-territorio" class="space-y-4">
+
+        <!-- Alerta Global de Pendências no Território -->
+        <div id="territorio-pendencia-alert" class="hidden bg-[#fff4d4] border-2 border-[#e0a836] rounded-2xl p-3.5 shadow-2xs flex items-start gap-2.5">
+          <span class="w-7 h-7 rounded-xl bg-[#f59e0b] text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5">!</span>
+          <div class="min-w-0 flex-1">
+            <h3 id="territorio-pendencia-title" class="text-xs sm:text-sm font-black text-[#6b4407]">
+              Atenção: Imóveis Pendentes (Fechados / Recusados)
+            </h3>
+            <p id="territorio-pendencia-desc" class="text-[11px] font-semibold text-[#7a510c] mt-0.5">
+              Existem imóveis pendentes aguardando retorno.
+            </p>
+          </div>
+        </div>
+
+        <!-- Barra de Controle do Território & Breadcrumb -->
+        <div class="bg-white/95 p-3.5 rounded-2xl border border-[#e7d8b4] shadow-2xs space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h2 class="text-sm font-black text-[#47320c]">Território: Microárea → Quarteirão → Imóvel</h2>
+              <p id="week-detail-caption" class="text-[11px] font-semibold text-[#7c663d]">
+                Ciclo 6 (Nov-Dez)/2026 • Semana 48 do Ano
+              </p>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="loadSamplePastosBonsData()"
+                class="px-2.5 py-2 rounded-xl bg-[#f5e6be] hover:bg-[#ebd396] active:scale-95 text-[#573e0f] border border-[#cfa757] text-[11px] font-black transition">
+                Exemplo Pastos Bons
+              </button>
+              <button type="button" onclick="askClearTerritoryData()"
+                class="px-2.5 py-2 rounded-xl bg-[#fdfaf2] hover:bg-[#f6eed7] active:scale-95 text-[#6e5627] border border-[#dec692] text-[11px] font-extrabold transition">
+                Limpar Tudo
+              </button>
+            </div>
+          </div>
+
+          <!-- Breadcrumb Hierárquico -->
+          <div id="territory-breadcrumb" class="flex items-center gap-1.5 text-xs font-bold overflow-x-auto pb-0.5"></div>
+        </div>
+
+        <!-- NÍVEL 1: MICROÁREAS -->
+        <div id="level-microareas" class="space-y-4">
+          <div class="bg-white/95 p-4 rounded-2xl border-2 border-[#dec07c] shadow-2xs space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-[#f3ead3] pb-2.5">
+              <div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-[#8c6419]">Lista de Microáreas</span>
+                <h3 class="text-sm font-black text-[#47320c]">Cadastrar Microárea</h3>
+              </div>
+              <span id="badge-ma-count" class="text-[11px] font-black bg-[#fdf2d2] text-[#6b4d14] border border-[#d6b469] px-2.5 py-1 rounded-lg">
+                0 microárea(s)
+              </span>
+            </div>
+
+            <form id="form-microarea" onsubmit="handleSaveMicroarea(event)" class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="ma-nome" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Código / Nome da Microárea *</label>
+                  <input type="text" id="ma-nome" required placeholder="Ex: Microárea 01 - Centro"
+                    class="w-full px-3 py-2 text-sm font-bold bg-[#fdfaf2] border-2 border-[#e2cfa2] rounded-xl focus:border-[#a67c2e] focus:bg-white focus:outline-none" />
+                </div>
+                <div>
+                  <label for="ma-localidade" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Localidade / Setor *</label>
+                  <input type="text" id="ma-localidade" required placeholder="Ex: Centro • Pastos Bons - MA"
+                    class="w-full px-3 py-2 text-sm font-semibold bg-[#fdfaf2] border-2 border-[#e2cfa2] rounded-xl focus:border-[#a67c2e] focus:bg-white focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="ma-obs" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Observações da Microárea</label>
+                <input type="text" id="ma-obs" placeholder="Ex: Abrange a praça central e ruas adjacentes"
+                  class="w-full px-3 py-2 text-xs font-medium bg-[#fdfaf2] border-2 border-[#e2cfa2] rounded-xl focus:border-[#a67c2e] focus:bg-white focus:outline-none" />
+              </div>
+
+              <button type="submit" id="btn-salvar-microarea"
+                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#347057] to-[#285a45] hover:from-[#2c614b] hover:to-[#204b39] active:scale-[0.99] text-white font-black text-sm shadow-xs transition">
+                + Salvar Microárea
+              </button>
+            </form>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <h4 class="text-xs font-black uppercase tracking-wider text-[#5d4212]">Microáreas Cadastradas</h4>
+              <span class="text-[11px] font-semibold text-[#7c663d]">Toque num cartão para abrir</span>
+            </div>
+            <div id="list-microareas" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- NÍVEL 2: QUARTEIRÕES DA MICROÁREA -->
+        <div id="level-quarteiroes" class="hidden space-y-4">
+          <div class="bg-white/95 p-4 rounded-2xl border-2 border-[#dec07c] shadow-2xs space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-[#f3ead3] pb-2">
+              <div class="min-w-0">
+                <span class="text-[10px] font-black uppercase tracking-wider text-[#8c6419]">Microárea Selecionada</span>
+                <h3 id="title-ma-atual" class="text-sm font-black text-[#47320c] truncate">Microárea 01</h3>
+              </div>
+              <button type="button" onclick="selectMicroareaId(null)"
+                class="px-2.5 py-1.5 rounded-xl bg-[#fdfaf2] hover:bg-[#f5e6be] text-[#5c4519] border border-[#dfc794] text-xs font-extrabold shrink-0">
+                ← Microáreas
+              </button>
+            </div>
+
+            <form id="form-quarteirao" onsubmit="handleSaveQuarteirao(event)" class="space-y-2.5">
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label for="qd-numero" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Nº / Código *</label>
+                  <input type="text" id="qd-numero" required placeholder="01"
+                    class="w-full px-3 py-2 text-sm font-extrabold bg-[#fdfaf2] border-2 border-[#e2cfa2] rounded-xl focus:border-[#a67c2e] focus:bg-white focus:outline-none" />
+                </div>
+                <div class="col-span-2">
+                  <label for="qd-referencia" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Referência / Zona *</label>
+                  <input type="text" id="qd-referencia" required placeholder="Ex: Quadra da Matriz • Zona Urbana"
+                    class="w-full px-3 py-2 text-sm font-semibold bg-[#fdfaf2] border-2 border-[#e2cfa2] rounded-xl focus:border-[#a67c2e] focus:bg-white focus:outline-none" />
+                </div>
+              </div>
+
+              <button type="submit"
+                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#347057] to-[#285a45] hover:from-[#2c614b] hover:to-[#204b39] active:scale-[0.99] text-white font-black text-sm shadow-xs transition">
+                + Salvar Quarteirão
+              </button>
+            </form>
+          </div>
+
+          <div class="flex items-center justify-between px-1">
+            <h4 class="text-xs font-black uppercase tracking-wider text-[#5d4212]">Quarteirões</h4>
+            <span class="text-[11px] font-semibold text-[#7c663d]">Toque para ver imóveis</span>
+          </div>
+
+          <div id="list-quarteiroes" class="space-y-3"></div>
+        </div>
+
+        <!-- NÍVEL 3: IMÓVEIS DO QUARTEIRÃO -->
+        <div id="level-imoveis" class="hidden space-y-4">
+          <div id="qd-status-banner" class="hidden rounded-2xl p-3.5 border-2 shadow-2xs"></div>
+
+          <div class="bg-white/95 p-4 rounded-2xl border-2 border-[#dec07c] shadow-2xs space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-[#f3ead3] pb-2">
+              <div class="min-w-0">
+                <span id="sub-qd-atual" class="text-[10px] font-black uppercase tracking-wider text-[#8c6419] block truncate">
+                  Microárea 01 • Q-01
+                </span>
+                <h3 id="title-qd-atual" class="text-sm font-black text-[#47320c] truncate">
+                  Quarteirão Q-01
+                </h3>
+              </div>
+              <button type="button" onclick="selectQuarteiraoId(null)"
+                class="px-2.5 py-1.5 rounded-xl bg-[#fdfaf2] hover:bg-[#f5e6be] text-[#5c4519] border border-[#dfc794] text-xs font-extrabold shrink-0">
+                ← Quarteirões
+              </button>
+            </div>
+
+            <form id="form-imovel" onsubmit="handleSaveImovel(event)" class="space-y-2.5">
+              <input type="hidden" id="edit-imovel-id" value="" />
+
+              <div class="grid grid-cols-12 gap-2">
+                <div class="col-span-7">
+                  <label for="im-lado" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Lado (ex.: 1 a 6) *</label>
+                  <input type="text" id="im-lado" required placeholder="Ex: 1, 2, 3..."
+                    class="w-full px-3 py-2 text-sm font-bold bg-[#fdfaf2] border-2 border-[#e2cfa2] rounded-xl focus:border-[#a67c2e] focus:bg-white focus:outline-none" />
+                </div>
+
+                <div class="col-span-5">
+                  <label for="im-sequencia" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">
+                    Sequência <span class="font-semibold text-[#7c663d]">(Opcional)</span>
+                  </label>
+                  <input type="number" id="im-sequencia" min="1" placeholder="Opcional"
+                    class="w-full px-3 py-2 text-sm font-black bg-[#fdfaf2] border-2 border-[#e2cfa2] rounded-xl focus:border-[#a67c2e] focus:bg-white focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label for="im-logradouro" class="block text-[11px] font-extrabold text-[#4a3c24]">Nome do Logradouro *</label>
+                  <button type="button" id="btn-reuse-logradouro" onclick="reuseLastLogradouro()"
+                    class="hidden text-[10px] font-extrabold text-[#22573f] bg-[#e5f2ea] px-2 py-0.5 rounded-md border border-[#b4d6c3]">
+                    Repetir último
+                  </button>
+                </div>
+                <input type="text" id="im-logradouro" required list="logradouro-suggestions" placeholder="Ex: Rua Coronel José Bento"
+                  class="w-full px-3 py-2 text-sm font-semibold bg-[#fdfaf2] border-2 border-[#e2cfa2] rounded-xl focus:border-[#a67c2e] focus:bg-white focus:outline-none" />
+                <datalist id="logradouro-suggestions"></datalist>
+              </div>
+
+              <div>
+                <label for="im-numero" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Número *</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="im-numero" required placeholder="120"
+                    class="w-full min-w-0 px-3 py-2 text-sm font-extrabold bg-[#fdfaf2] border-2 border-[#e2cfa2] rounded-xl focus:border-[#a67c2e] focus:bg-white focus:outline-none" />
+                  <button type="button" onclick="document.getElementById('im-numero').value='S/N'"
+                    class="px-3.5 py-2 rounded-xl bg-[#f4e8c7] hover:bg-[#ebd8a4] active:scale-95 text-[#573e0f] font-black text-xs border border-[#cfa757] shrink-0">
+                    S/N
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Tipo do Imóvel *</span>
+                <div class="grid grid-cols-5 gap-1.5">
+                  <button type="button" data-imtype="R" onclick="selectImovelTipo('R')"
+                    class="im-type-btn py-2 px-1 rounded-xl border-2 text-center transition active:scale-95 flex flex-col items-center">
+                    <span class="text-xs font-black">R</span>
+                    <span class="text-[9px] font-bold">Resid.</span>
+                  </button>
+                  <button type="button" data-imtype="C" onclick="selectImovelTipo('C')"
+                    class="im-type-btn py-2 px-1 rounded-xl border-2 text-center transition active:scale-95 flex flex-col items-center">
+                    <span class="text-xs font-black">C</span>
+                    <span class="text-[9px] font-bold">Comérc.</span>
+                  </button>
+                  <button type="button" data-imtype="TB" onclick="selectImovelTipo('TB')"
+                    class="im-type-btn py-2 px-1 rounded-xl border-2 text-center transition active:scale-95 flex flex-col items-center">
+                    <span class="text-xs font-black">TB</span>
+                    <span class="text-[9px] font-bold">Terreno</span>
+                  </button>
+                  <button type="button" data-imtype="PE" onclick="selectImovelTipo('PE')"
+                    class="im-type-btn py-2 px-1 rounded-xl border-2 text-center transition active:scale-95 flex flex-col items-center">
+                    <span class="text-xs font-black">PE</span>
+                    <span class="text-[9px] font-bold">Pt. Est.</span>
+                  </button>
+                  <button type="button" data-imtype="O" onclick="selectImovelTipo('O')"
+                    class="im-type-btn py-2 px-1 rounded-xl border-2 text-center transition active:scale-95 flex flex-col items-center">
+                    <span class="text-xs font-black">O</span>
+                    <span class="text-[9px] font-bold">Outro</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex gap-2 pt-0.5">
+                <button type="button" id="btn-cancel-edit-imovel" onclick="resetImovelForm()"
+                  class="hidden px-3.5 py-2.5 rounded-xl bg-[#f3ead3] text-[#5c4519] font-bold text-xs">
+                  Cancelar
+                </button>
+                <button type="submit" id="btn-submit-imovel"
+                  class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#a67c2e] to-[#8b6520] hover:from-[#946c23] hover:to-[#795617] active:scale-[0.99] text-white font-black text-sm shadow-xs transition">
+                  + Salvar Imóvel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="flex items-center justify-between px-1">
+            <h4 class="text-xs font-black uppercase tracking-wider text-[#5d4212]">Imóveis</h4>
+            <span class="text-[11px] font-semibold text-[#7c663d]">Toque para registrar visita</span>
+          </div>
+
+          <div id="list-imoveis" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: VISITA & HISTÓRICO ==================== -->
+      <section id="tab-imovel-visita" class="hidden space-y-4">
+
+        <!-- Ficha do Imóvel Selecionado -->
+        <div id="ficha-imovel-card" class="bg-white/95 p-4 rounded-2xl border-2 border-[#dec07c] shadow-2xs space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-black uppercase tracking-wider bg-[#f5e5b8] text-[#573e0f] px-2 py-0.5 rounded-md">
+              Ficha do Imóvel
+            </span>
+            <button type="button" onclick="switchTab('territorio')"
+              class="text-xs font-extrabold text-[#7d5b1c] hover:underline">
+              ← Voltar ao Território
+            </button>
+          </div>
+          <div id="ficha-imovel-box"></div>
+        </div>
+
+        <!-- Formulário de Registro de Visita -->
+        <div id="ficha-visit-form-card" class="bg-white/95 p-4 rounded-2xl border border-[#e7d8b4] shadow-2xs space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-[#f3ead3] pb-2">
+            <div>
+              <h2 id="visit-form-title" class="text-sm font-black text-[#47320c]">Registrar Nova Visita</h2>
+              <p class="text-[11px] text-[#7c663d]">Larvicida focal: BTI</p>
+            </div>
+          </div>
+
+          <form id="form-visita" onsubmit="handleSaveVisita(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-[#fdfaf2] p-3 rounded-2xl border border-[#e8d8b5]">
+              <div class="sm:col-span-7">
+                <label for="vis-agente" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Agente ACE da Visita *</label>
+                <input type="text" id="vis-agente" required placeholder="Nome do ACE"
+                  class="w-full px-3 py-2 text-xs font-bold bg-white border border-[#dfc794] rounded-xl focus:border-[#a67c2e] focus:outline-none" />
+              </div>
+              <div class="sm:col-span-5">
+                <label for="vis-data" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Data da Visita *</label>
+                <input type="date" id="vis-data" required
+                  class="w-full px-3 py-2 text-xs font-bold bg-white border border-[#dfc794] rounded-xl focus:border-[#a67c2e] focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Situação (N, F, R) -->
+            <div class="space-y-2">
+              <span class="block text-xs font-extrabold text-[#4a3c24]">Situação da Visita *</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-vsit="N" onclick="selectVisitSituacao('N')"
+                  class="vis-sit-btn py-2.5 px-2 rounded-xl border-2 font-extrabold text-xs flex flex-col items-center transition active:scale-95">
+                  <span class="text-sm font-black">N - Normal</span>
+                  <span class="text-[10px] opacity-85">Inspecionado</span>
+                </button>
+                <button type="button" data-vsit="F" onclick="selectVisitSituacao('F')"
+                  class="vis-sit-btn py-2.5 px-2 rounded-xl border-2 font-extrabold text-xs flex flex-col items-center transition active:scale-95">
+                  <span class="text-sm font-black">F - Fechado</span>
+                  <span class="text-[10px] opacity-85">Pendente</span>
+                </button>
+                <button type="button" data-vsit="R" onclick="selectVisitSituacao('R')"
+                  class="vis-sit-btn py-2.5 px-2 rounded-xl border-2 font-extrabold text-xs flex flex-col items-center transition active:scale-95">
+                  <span class="text-sm font-black">R - Recusado</span>
+                  <span class="text-[10px] opacity-85">Pendente</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="vis-pendencia-warning" class="hidden bg-[#fff3cd] border-2 border-[#e0a836] rounded-2xl p-3 text-xs font-bold text-[#6b4407]">
+              ⚠️ Este imóvel ficará marcado como <strong>PENDENTE</strong> até receber uma visita normal (N).
+            </div>
+
+            <!-- Blocos de Inspeção e Tratamento BTI -->
+            <div id="vis-inspection-blocks" class="space-y-4">
+              <div class="bg-[#fdfaf2] p-3.5 rounded-2xl border border-[#e8d8b5] space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black uppercase tracking-wide text-[#6e4f16]">Depósitos Inspecionados (A1 a E)</span>
+                  <span id="vis-dep-total-badge" class="text-xs font-black bg-[#e5f2ea] text-[#22573f] border border-[#b4d6c3] px-2 py-0.5 rounded-lg">
+                    Total: 0
+                  </span>
+                </div>
+                <div id="vis-dep-counters" class="space-y-1.5"></div>
+              </div>
+
+              <div class="bg-[#edf6f1] p-3.5 rounded-2xl border border-[#b9d9c8] flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-wider text-[#23523e] block">Controle Mecânico</span>
+                  <p class="text-sm font-extrabold text-[#1e3d30]">Depósitos Eliminados</p>
+                  <p class="text-[10px] text-[#456b5a]">Remoção / eliminação física</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="adjustVisitEliminados(-1)"
+                    class="w-10 h-10 rounded-xl bg-white hover:bg-[#f4f9f6] active:scale-95 text-[#1e3d30] font-black text-xl border border-[#a9cfb9] flex items-center justify-center">
+                    −
+                  </button>
+                  <input type="number" id="vis-eliminados" min="0" value="0"
+                    class="w-14 h-10 text-center text-base font-black text-[#1a382b] bg-white border-2 border-[#8ec0a3] rounded-xl focus:outline-none" />
+                  <button type="button" onclick="adjustVisitEliminados(1)"
+                    class="w-10 h-10 rounded-xl bg-[#347057] hover:bg-[#285a45] active:scale-95 text-white font-black text-xl flex items-center justify-center">
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div class="bg-[#fdf6e4] p-3.5 rounded-2xl border-2 border-[#dec07c] space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-black uppercase tracking-wide text-[#573e0f]">Tratamento Focal • BTI</span>
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#f5e5b8] text-[#573e0f] border border-[#cfa757]">
+                      Larvicida: BTI
+                    </span>
+                  </div>
+                  <span id="vis-focal-flag" class="text-[11px] font-black px-2 py-0.5 rounded-md bg-white text-[#7d6943] border border-[#dec795]">
+                    Sem BTI
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="vis-gramas" class="block text-[11px] font-extrabold text-[#573e0f] mb-1">Qtde. BTI (Gramas)</label>
+                    <input type="number" id="vis-gramas" step="0.1" min="0" placeholder="0.0" oninput="refreshVisitFocalFlag()"
+                      class="w-full px-3 py-2 text-sm font-black text-[#47320c] bg-white border-2 border-[#d6b263] rounded-xl focus:border-[#9e741f] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="vis-depositos-tratados" class="block text-[11px] font-extrabold text-[#573e0f] mb-1">Depósitos Tratados (BTI)</label>
+                    <input type="number" id="vis-depositos-tratados" min="0" value="0" oninput="refreshVisitFocalFlag()"
+                      class="w-full px-3 py-2 text-sm font-black text-[#47320c] bg-white border-2 border-[#d6b263] rounded-xl focus:border-[#9e741f] focus:outline-none" />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="vis-obs" class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Observações da Visita</label>
+                <textarea id="vis-obs" rows="2" placeholder="Ex: Caixa d'água destampada, pneus no quintal, morador orientado..."
+                  class="w-full px-3 py-2 text-xs font-medium bg-[#fdfaf2] border-2 border-[#e2cfa2] rounded-xl focus:border-[#a67c2e] focus:bg-white focus:outline-none"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-submit-visita"
+              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#347057] to-[#285a45] hover:from-[#2c614b] hover:to-[#204b39] active:scale-[0.99] text-white font-black text-sm shadow-xs transition">
+              Salvar Visita
+            </button>
+          </form>
+        </div>
+
+        <!-- Histórico de Visitas do Imóvel -->
+        <div class="bg-white/95 p-4 rounded-2xl border border-[#e7d8b4] shadow-2xs space-y-3">
+          <div class="flex items-center justify-between gap-2 border-b border-[#f3ead3] pb-2">
+            <div>
+              <h3 class="text-sm font-black text-[#47320c]">Histórico de Visitas do Imóvel</h3>
+              <p class="text-[11px] text-[#7c663d]">Registros anteriores em ordem cronológica</p>
+            </div>
+            <span id="badge-visitas-count" class="text-[11px] font-black bg-[#fdf2d2] text-[#6b4d14] border border-[#d6b469] px-2.5 py-1 rounded-lg">
+              0 visita(s)
+            </span>
+          </div>
+
+          <div id="list-visitas-imovel" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: RESUMO DIÁRIO & SEMANAL ==================== -->
+      <section id="tab-resumo" class="hidden space-y-4">
+        <div class="bg-white/95 p-4 rounded-2xl border-2 border-[#dec07c] shadow-2xs space-y-3">
+          <div class="flex items-center justify-between border-b border-[#f3ead3] pb-2">
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-wider text-[#8c6419]">Consolidado PNCD</span>
+              <h2 class="text-sm font-black text-[#47320c]">Resumo de Produção & BTI</h2>
+            </div>
+            <button type="button" onclick="exportResumoCSV()"
+              class="px-3 py-1.5 rounded-xl bg-[#347057] hover:bg-[#285a45] text-white text-xs font-black transition">
+              Exportar CSV
+            </button>
+          </div>
+
+          <div id="resumo-cards" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== MODAL DE CONFIGURAÇÃO ACE / CICLO ==================== -->
+    <div id="modal-boletim" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-2xs flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-[#fdfaf2] rounded-2xl border-2 border-[#dec07c] shadow-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between border-b border-[#e6d5ad] pb-2">
+          <h3 class="text-sm font-black text-[#47320c]">Configuração ACE e Ciclo Bimestral</h3>
+          <button type="button" onclick="closeBoletimModal()" class="text-xs font-black px-2 py-1 rounded-lg bg-[#f3ead3] text-[#573e0f]">✕</button>
+        </div>
+        <form onsubmit="saveBoletimConfig(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Nome do Agente ACE</label>
+            <input type="text" id="cfg-agente" required class="w-full px-3 py-2 text-sm font-bold bg-white border-2 border-[#e2cfa2] rounded-xl" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Ciclo Bimestral (1 a 6)</label>
+              <select id="cfg-ciclo" class="w-full px-3 py-2 text-sm font-bold bg-white border-2 border-[#e2cfa2] rounded-xl">
+                <option value="1">Ciclo 1 (Jan-Fev)</option>
+                <option value="2">Ciclo 2 (Mar-Abr)</option>
+                <option value="3">Ciclo 3 (Mai-Jun)</option>
+                <option value="4">Ciclo 4 (Jul-Ago)</option>
+                <option value="5">Ciclo 5 (Set-Out)</option>
+                <option value="6">Ciclo 6 (Nov-Dez)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Semana Epidemiológica</label>
+              <input type="number" id="cfg-semana" min="1" max="53" required class="w-full px-3 py-2 text-sm font-bold bg-white border-2 border-[#e2cfa2] rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold text-[#4a3c24] mb-1">Localidade / Zona</label>
+            <input type="text" id="cfg-local" required class="w-full px-3 py-2 text-sm font-bold bg-white border-2 border-[#e2cfa2] rounded-xl" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#347057] text-white font-black text-sm">
+            Salvar Configuração
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== BARRA INFERIOR DE NAVEGAÇÃO ==================== -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 max-w-lg mx-auto bg-[#fcf8ee]/95 backdrop-blur border-t-2 border-[#dec07c] px-2.5 py-2 flex items-center justify-around gap-1.5">
+      <button type="button" id="nav-territorio" onclick="switchTab('territorio')"
+        class="flex-1 py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 text-xs font-black bg-[#f5e5b8] text-[#47320c] border border-[#cfa757] transition">
+        <span>Território</span>
+        <span class="text-[10px] font-bold opacity-80">Áreas & Imóveis</span>
+      </button>
+
+      <button type="button" id="nav-visita" onclick="switchTab('imovel-visita')"
+        class="flex-1 py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 text-xs font-extrabold text-[#6e5830] hover:bg-[#f7eed4] transition">
+        <span>Visita & BTI</span>
+        <span class="text-[10px] font-bold opacity-80">Ficha & Histórico</span>
+      </button>
+
+      <button type="button" id="nav-resumo" onclick="switchTab('resumo')"
+        class="flex-1 py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 text-xs font-extrabold text-[#6e5830] hover:bg-[#f7eed4] transition">
+        <span>Resumo</span>
+        <span class="text-[10px] font-bold opacity-80">Produção & CSV</span>
+      </button>
+    </nav>
+
+    <!-- Toast de Notificação -->
+    <div id="toast-msg" class="hidden fixed bottom-20 left-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#2e2414] text-[#fdfaf2] text-xs font-extrabold shadow-lg toast-slide">
+    </div>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pncd_campo_pb_v2';
+    let fallbackMemoryString = null;
+    let usingMemoryFallback = false;
+    let isSavingMicroarea = false;
+
+    const DEPOSIT_TYPES = [
+      { code: 'A1', label: 'A1 - Caixa d’água elevada' },
+      { code: 'A2', label: 'A2 - Outros dep. água (baixo)' },
+      { code: 'B',  label: 'B - Pequenos dep. móveis' },
+      { code: 'C',  label: 'C - Depósitos fixos' },
+      { code: 'D1', label: 'D1 - Pneus e rodantes' },
+      { code: 'D2', label: 'D2 - Lixo, sucata, entulho' },
+      { code: 'E',  label: 'E - Depósitos naturais' }
+    ];
+
+    const CICLO_NOMES = {
+      1: 'Ciclo 1 (Jan-Fev)',
+      2: 'Ciclo 2 (Mar-Abr)',
+      3: 'Ciclo 3 (Mai-Jun)',
+      4: 'Ciclo 4 (Jul-Ago)',
+      5: 'Ciclo 5 (Set-Out)',
+      6: 'Ciclo 6 (Nov-Dez)'
+    };
+
+    let state = {
+      config: {
+        agente: 'Lena (ACE)',
+        ciclo: 6,
+        semana: 48,
+        local: 'PASTOS BONS • 001 - Centro',
+        onlineMode: false
+      },
+      microareas: [],
+      quarteiroes: [],
+      imoveis: [],
+      visitas: [],
+      selectedMaId: null,
+      selectedQdId: null,
+      selectedImovelId: null,
+      currentImovelTipo: 'R',
+      currentVisitSit: 'N',
+      currentDeposits: { A1: 0, A2: 0, B: 0, C: 0, D1: 0, D2: 0, E: 0 },
+      lastLogradouro: ''
+    };
+
+    function loadState() {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            config: { ...state.config, ...(parsed.config || {}) },
+            microareas: Array.isArray(parsed.microareas) ? parsed.microareas : [],
+            quarteiroes: Array.isArray(parsed.quarteiroes) ? parsed.quarteiroes : [],
+            imoveis: Array.isArray(parsed.imoveis) ? parsed.imoveis : [],
+            visitas: Array.isArray(parsed.visitas) ? parsed.visitas : []
+          };
+        }
+      } catch (e) {
+        usingMemoryFallback = true;
+        if (fallbackMemoryString) {
+          try {
+            const parsed = JSON.parse(fallbackMemoryString);
+            state = { ...state, ...parsed };
+          } catch (_) {}
+        }
+      }
+      updateStorageBadge();
+    }
+
+    function saveState() {
+      const serialized = JSON.stringify(state);
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+          usingMemoryFallback = false;
+          updateStorageBadge();
+          return true;
+        }
+      } catch (e) {
+        usingMemoryFallback = true;
+      }
+      fallbackMemoryString = serialized;
+      updateStorageBadge();
+      return false;
+    }
+
+    function updateStorageBadge() {
+      const badge = document.getElementById('storage-badge');
+      if (!badge) return;
+      if (usingMemoryFallback) {
+        badge.textContent = 'TEMP';
+        badge.title = 'Armazenamento local bloqueado no navegador; usando memória temporária';
+      } else {
+        badge.textContent = 'LOCAL';
+        badge.title = 'Dados salvos no armazenamento local do navegador';
+      }
+    }
+
+    function uid(prefix) {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - off * 60000);
+      return local.toISOString().split('T')[0];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ==================== CONFIGURAÇÃO & MODO ONLINE ==================== */
+    function renderHeader() {
+      document.getElementById('header-agente-sub').textContent =
+        `Pastos Bons - MA • Agente: ${state.config.agente}`;
+      document.getElementById('banner-local-info').textContent = state.config.local;
+      document.getElementById('banner-ciclo-info').textContent =
+        `Ciclo ${state.config.ciclo} • Sem. ${state.config.semana}`;
+      document.getElementById('week-detail-caption').textContent =
+        `${CICLO_NOMES[state.config.ciclo] || 'Ciclo ' + state.config.ciclo}/2026 • Semana ${state.config.semana}`;
+
+      const btn = document.getElementById('btn-online-mode');
+      const dot = document.getElementById('online-dot');
+      const lbl = document.getElementById('online-label');
+      if (state.config.onlineMode) {
+        btn.className = 'px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95 border shadow-2xs bg-[#e5f2ea] text-[#22573f] border-[#9bc8af]';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600';
+        lbl.textContent = 'Online';
+      } else {
+        btn.className = 'px-2.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95 border shadow-2xs bg-[#f5e5b8] text-[#573e0f] border-[#cfa757]';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-600';
+        lbl.textContent = 'Offline';
+      }
+    }
+
+    function toggleOnlineMode() {
+      state.config.onlineMode = !state.config.onlineMode;
+      saveState();
+      renderHeader();
+      showToast(state.config.onlineMode ? 'Modo Online ativado' : 'Modo Offline (local) ativado');
+    }
+
+    function openBoletimModal() {
+      document.getElementById('cfg-agente').value = state.config.agente;
+      document.getElementById('cfg-ciclo').value = state.config.ciclo;
+      document.getElementById('cfg-semana').value = state.config.semana;
+      document.getElementById('cfg-local').value = state.config.local;
+      document.getElementById('modal-boletim').classList.remove('hidden');
+    }
+
+    function closeBoletimModal() {
+      document.getElementById('modal-boletim').classList.add('hidden');
+    }
+
+    function saveBoletimConfig(e) {
+      e.preventDefault();
+      state.config.agente = document.getElementById('cfg-agente').value.trim() || 'Lena (ACE)';
+      state.config.ciclo = parseInt(document.getElementById('cfg-ciclo').value, 10) || 6;
+      state.config.semana = parseInt(document.getElementById('cfg-semana').value, 10) || 48;
+      state.config.local = document.getElementById('cfg-local').value.trim() || 'PASTOS BONS • 001 - Centro';
+      document.getElementById('vis-agente').value = state.config.agente;
+      saveState();
+      renderHeader();
+      closeBoletimModal();
+      showToast('Configurações do ACE e Ciclo salvas!');
+    }
+
+    /* ==================== NAVEGAÇÃO ENTRE ABAS ==================== */
+    function switchTab(tab) {
+      const tabs = ['territorio', 'imovel-visita', 'resumo'];
+      tabs.forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+
+      const navMap = {
+        'territorio': 'nav-territorio',
+        'imovel-visita': 'nav-visita',
+        'resumo': 'nav-resumo'
+      };
+
+      Object.entries(navMap).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (key === tab) {
+          el.className = 'flex-1 py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 text-xs font-black bg-[#f5e5b8] text-[#47320c] border border-[#cfa757] transition';
+        } else {
+          el.className = 'flex-1 py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 text-xs font-extrabold text-[#6e5830] hover:bg-[#f7eed4] transition';
+        }
+      });
+
+      if (tab === 'imovel-visita') renderVisitaTab();
+      if (tab === 'resumo') renderResumoTab();
+      if (tab === 'territorio') renderTerritory();
+    }
+
+    /* ==================== LÓGICA DO TERRITÓRIO ==================== */
+    function getImovelStatus(imovelId) {
+      const visits = state.visitas
+        .filter(v => v.imovelId === imovelId)
+        .sort((a, b) => (b.data + b.createdAt).localeCompare(a.data + a.createdAt));
+      if (visits.length === 0) return { code: 'NONE', label: 'Não visitado', lastVisit: null };
+      const last = visits[0];
+      if (last.situacao === 'N') return { code: 'N', label: 'Visitado (N)', lastVisit: last };
+      if (last.situacao === 'F') return { code: 'F', label: 'Pendente (Fechado)', lastVisit: last };
+      return { code: 'R', label: 'Pendente (Recusado)', lastVisit: last };
+    }
+
+    function renderGlobalPendencias() {
+      const pendentes = state.imoveis.filter(im => {
+        const st = getImovelStatus(im.id).code;
+        return st === 'F' || st === 'R';
+      });
+      const box = document.getElementById('territorio-pendencia-alert');
+      if (pendentes.length === 0) {
+        box.classList.add('hidden');
+      } else {
+        box.classList.remove('hidden');
+        document.getElementById('territorio-pendencia-title').textContent =
+          `Atenção: ${pendentes.length} Imóvel(is) Pendente(s) (Fechados / Recusados)`;
+        document.getElementById('territorio-pendencia-desc').textContent =
+          'Toque no quarteirão correspondente para realizar visita de retorno.';
+      }
+    }
+
+    function renderBreadcrumb() {
+      const bc = document.getElementById('territory-breadcrumb');
+      const ma = state.microareas.find(m => m.id === state.selectedMaId);
+      const qd = state.quarteiroes.find(q => q.id === state.selectedQdId);
+
+      let html = `<button type="button" onclick="selectMicroareaId(null)" class="px-2 py-1 rounded-lg ${!ma ? 'bg-[#f5e5b8] text-[#47320c]' : 'text-[#7c663d] hover:underline'} shrink-0">Microáreas</button>`;
+      if (ma) {
+        html += `<span class="text-[#b59b67]">›</span>`;
+        html += `<button type="button" onclick="selectQuarteiraoId(null)" class="px-2 py-1 rounded-lg ${!qd ? 'bg-[#f5e5b8] text-[#47320c]' : 'text-[#7c663d] hover:underline'} truncate max-w-[140px]">${escapeHtml(ma.nome)}</button>`;
+      }
+      if (qd) {
+        html += `<span class="text-[#b59b67]">›</span>`;
+        html += `<span class="px-2 py-1 rounded-lg bg-[#f5e5b8] text-[#47320c] shrink-0">Q-${escapeHtml(qd.numero)}</span>`;
+      }
+      bc.innerHTML = html;
+    }
+
+    function renderTerritory() {
+      renderGlobalPendencias();
+      renderBreadcrumb();
+
+      const lvlMa = document.getElementById('level-microareas');
+      const lvlQd = document.getElementById('level-quarteiroes');
+      const lvlIm = document.getElementById('level-imoveis');
+
+      if (!state.selectedMaId) {
+        lvlMa.classList.remove('hidden');
+        lvlQd.classList.add('hidden');
+        lvlIm.classList.add('hidden');
+        renderMicroareasList();
+      } else if (!state.selectedQdId) {
+        lvlMa.classList.add('hidden');
+        lvlQd.classList.remove('hidden');
+        lvlIm.classList.add('hidden');
+        renderQuarteiroesList();
+      } else {
+        lvlMa.classList.add('hidden');
+        lvlQd.classList.add('hidden');
+        lvlIm.classList.remove('hidden');
+        renderImoveisList();
+      }
+    }
+
+    function selectMicroareaId(id) {
+      state.selectedMaId = id;
+      state.selectedQdId = null;
+      saveState();
+      renderTerritory();
+    }
+
+    function selectQuarteiraoId(id) {
+      state.selectedQdId = id;
+      saveState();
+      renderTerritory();
+    }
+
+    /* --- MICROÁREAS --- */
+    function handleSaveMicroarea(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      if (isSavingMicroarea) return;
+
+      const nomeInput = document.getElementById('ma-nome');
+      const localInput = document.getElementById('ma-localidade');
+      const obsInput = document.getElementById('ma-obs');
+
+      const nome = (nomeInput ? nomeInput.value : '').trim();
+      const localidade = (localInput ? localInput.value : '').trim();
+      const obs = (obsInput ? obsInput.value : '').trim();
+
+      if (!nome || !localidade) {
+        showToast('Preencha o Código / Nome e a Localidade da microárea.');
+        return;
+      }
+
+      isSavingMicroarea = true;
+      try {
+        state.microareas.push({
+          id: uid('ma'),
+          nome,
+          localidade,
+          obs,
+          createdAt: new Date().toISOString()
+        });
+
+        const persisted = saveState();
+        if (nomeInput) nomeInput.value = '';
+        if (localInput) localInput.value = '';
+        if (obsInput) obsInput.value = '';
+
+        renderTerritory();
+        showToast(persisted ? 'Microárea salva!' : 'Microárea salva na sessão (armazenamento local bloqueado)');
+      } finally {
+        setTimeout(() => {
+          isSavingMicroarea = false;
+        }, 120);
+      }
+    }
+
+    function deleteMicroarea(id, ev) {
+      if (ev) ev.stopPropagation();
+      if (!confirm('Excluir esta microárea e todos os seus quarteirões/imóveis?')) return;
+      const qdIds = state.quarteiroes.filter(q => q.maId === id).map(q => q.id);
+      const imIds = state.imoveis.filter(i => qdIds.includes(i.qdId)).map(i => i.id);
+      state.visitas = state.visitas.filter(v => !imIds.includes(v.imovelId));
+      state.imoveis = state.imoveis.filter(i => !qdIds.includes(i.qdId));
+      state.quarteiroes = state.quarteiroes.filter(q => q.maId !== id);
+      state.microareas = state.microareas.filter(m => m.id !== id);
+      if (state.selectedMaId === id) {
+        state.selectedMaId = null;
+        state.selectedQdId = null;
+      }
+      saveState();
+      renderTerritory();
+      showToast('Microárea removida.');
+    }
+
+    function renderMicroareasList() {
+      const container = document.getElementById('list-microareas');
+      document.getElementById('badge-ma-count').textContent = `${state.microareas.length} microárea(s)`;
+
+      if (state.microareas.length === 0) {
+        container.innerHTML = `<div class="bg-white/80 p-5 rounded-2xl border border-dashed border-[#d9c28f] text-center text-xs text-[#7c663d]">
+          Nenhuma microárea cadastrada ainda. Preencha os campos acima e toque em <strong>+ Salvar Microárea</strong> (ou em <strong>Exemplo Pastos Bons</strong>).
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = state.microareas.map(ma => {
+        const qds = state.quarteiroes.filter(q => q.maId === ma.id);
+        const qdIds = qds.map(q => q.id);
+        const ims = state.imoveis.filter(i => qdIds.includes(i.qdId));
+        return `
+          <div role="button" tabindex="0" onclick="selectMicroareaId('${ma.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMicroareaId('${ma.id}');}"
+            class="bg-white p-3.5 rounded-2xl border-2 border-[#e6d5ad] hover:border-[#cfa757] shadow-2xs cursor-pointer transition flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h5 class="text-sm font-black text-[#47320c] truncate">${escapeHtml(ma.nome)}</h5>
+              <p class="text-xs font-semibold text-[#6e5830] truncate">${escapeHtml(ma.localidade)}</p>
+              ${ma.obs ? `<p class="text-[11px] text-[#8a754c] truncate mt-0.5">${escapeHtml(ma.obs)}</p>` : ''}
+              <div class="flex items-center gap-2 mt-1.5">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#f5e5b8] text-[#573e0f]">${qds.length} quarteirão(ões)</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#e5f2ea] text-[#22573f]">${ims.length} imóvel(is)</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="deleteMicroarea('${ma.id}', event)"
+                class="p-2 rounded-xl text-rose-700 hover:bg-rose-50 text-xs font-bold" title="Excluir">
+                🗑️
+              </button>
+              <span class="text-lg font-black text-[#8c6419]">›</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* --- QUARTEIRÕES --- */
+    function handleSaveQuarteirao(e) {
+      e.preventDefault();
+      const numero = document.getElementById('qd-numero').value.trim();
+      const referencia = document.getElementById('qd-referencia').value.trim();
+      if (!numero || !referencia || !state.selectedMaId) return;
+
+      state.quarteiroes.push({
+        id: uid('qd'),
+        maId: state.selectedMaId,
+        numero,
+        referencia
+      });
+      saveState();
+      e.target.reset();
+      renderTerritory();
+      showToast('Quarteirão salvo!');
+    }
+
+    function deleteQuarteirao(id, ev) {
+      if (ev) ev.stopPropagation();
+      if (!confirm('Excluir este quarteirão e seus imóveis?')) return;
+      const imIds = state.imoveis.filter(i => i.qdId === id).map(i => i.id);
+      state.visitas = state.visitas.filter(v => !imIds.includes(v.imovelId));
+      state.imoveis = state.imoveis.filter(i => i.qdId !== id);
+      state.quarteiroes = state.quarteiroes.filter(q => q.id !== id);
+      if (state.selectedQdId === id) state.selectedQdId = null;
+      saveState();
+      renderTerritory();
+      showToast('Quarteirão removido.');
+    }
+
+    function renderQuarteiroesList() {
+      const ma = state.microareas.find(m => m.id === state.selectedMaId);
+      if (!ma) return selectMicroareaId(null);
+
+      document.getElementById('title-ma-atual').textContent = ma.nome;
+      const qds = state.quarteiroes
+        .filter(q => q.maId === ma.id)
+        .sort((a, b) => a.numero.localeCompare(b.numero, 'pt-BR', { numeric: true }));
+
+      const container = document.getElementById('list-quarteiroes');
+      if (qds.length === 0) {
+        container.innerHTML = `<div class="bg-white/80 p-5 rounded-2xl border border-dashed border-[#d9c28f] text-center text-xs text-[#7c663d]">
+          Nenhum quarteirão cadastrado nesta microárea.
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = qds.map(qd => {
+        const ims = state.imoveis.filter(i => i.qdId === qd.id);
+        const visitados = ims.filter(i => getImovelStatus(i.id).code === 'N').length;
+        const pendentes = ims.filter(i => ['F', 'R'].includes(getImovelStatus(i.id).code)).length;
+        const concluido = ims.length > 0 && visitados === ims.length;
+
+        return `
+          <div onclick="selectQuarteiraoId('${qd.id}')"
+            class="bg-white p-3.5 rounded-2xl border-2 ${concluido ? 'border-emerald-400 bg-emerald-50/30' : 'border-[#e6d5ad]'} hover:border-[#cfa757] shadow-2xs cursor-pointer transition flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black px-2 py-0.5 rounded-lg bg-[#f5e5b8] text-[#47320c]">Q-${escapeHtml(qd.numero)}</span>
+                <h5 class="text-sm font-black text-[#47320c] truncate">${escapeHtml(qd.referencia)}</h5>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${ims.length} imóvel(is)</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#e5f2ea] text-[#22573f]">${visitados} visitado(s)</span>
+                ${pendentes > 0 ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">${pendentes} pendente(s)</span>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="deleteQuarteirao('${qd.id}', event)"
+                class="p-2 rounded-xl text-rose-700 hover:bg-rose-50 text-xs font-bold" title="Excluir">
+                🗑️
+              </button>
+              <span class="text-lg font-black text-[#8c6419]">›</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* --- IMÓVEIS --- */
+    function selectImovelTipo(tipo) {
+      state.currentImovelTipo = tipo;
+      document.querySelectorAll('.im-type-btn').forEach(btn => {
+        const active = btn.dataset.imtype === tipo;
+        btn.className = active
+          ? 'im-type-btn py-2 px-1 rounded-xl border-2 border-[#a67c2e] bg-[#f5e5b8] text-[#47320c] text-center transition active:scale-95 flex flex-col items-center'
+          : 'im-type-btn py-2 px-1 rounded-xl border-2 border-[#e2cfa2] bg-[#fdfaf2] text-[#6e5830] text-center transition active:scale-95 flex flex-col items-center';
+      });
+    }
+
+    function reuseLastLogradouro() {
+      if (state.lastLogradouro) {
+        document.getElementById('im-logradouro').value = state.lastLogradouro;
+      }
+    }
+
+    function resetImovelForm() {
+      document.getElementById('edit-imovel-id').value = '';
+      document.getElementById('form-imovel').reset();
+      document.getElementById('btn-cancel-edit-imovel').classList.add('hidden');
+      document.getElementById('btn-submit-imovel').textContent = '+ Salvar Imóvel';
+      selectImovelTipo('R');
+    }
+
+    function handleSaveImovel(e) {
+      e.preventDefault();
+      if (!state.selectedQdId) return;
+
+      const editId = document.getElementById('edit-imovel-id').value;
+      const lado = document.getElementById('im-lado').value.trim();
+      const sequencia = document.getElementById('im-sequencia').value.trim();
+      const logradouro = document.getElementById('im-logradouro').value.trim();
+      const numero = document.getElementById('im-numero').value.trim();
+      const tipo = state.currentImovelTipo || 'R';
+
+      if (!lado || !logradouro || !numero) return;
+
+      state.lastLogradouro = logradouro;
+      const reuseBtn = document.getElementById('btn-reuse-logradouro');
+      if (reuseBtn) reuseBtn.classList.remove('hidden');
+
+      if (editId) {
+        const idx = state.imoveis.findIndex(i => i.id === editId);
+        if (idx >= 0) {
+          state.imoveis[idx] = { ...state.imoveis[idx], lado, sequencia, logradouro, numero, tipo };
+        }
+        showToast('Imóvel atualizado!');
+      } else {
+        state.imoveis.push({
+          id: uid('im'),
+          qdId: state.selectedQdId,
+          lado,
+          sequencia,
+          logradouro,
+          numero,
+          tipo
+        });
+        showToast('Imóvel salvo!');
+      }
+
+      saveState();
+      resetImovelForm();
+      renderTerritory();
+    }
+
+    function editImovel(id, ev) {
+      if (ev) ev.stopPropagation();
+      const im = state.imoveis.find(i => i.id === id);
+      if (!im) return;
+      document.getElementById('edit-imovel-id').value = im.id;
+      document.getElementById('im-lado').value = im.lado;
+      document.getElementById('im-sequencia').value = im.sequencia || '';
+      document.getElementById('im-logradouro').value = im.logradouro;
+      document.getElementById('im-numero').value = im.numero;
+      selectImovelTipo(im.tipo);
+      document.getElementById('btn-cancel-edit-imovel').classList.remove('hidden');
+      document.getElementById('btn-submit-imovel').textContent = 'Salvar Alterações';
+      document.getElementById('form-imovel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteImovel(id, ev) {
+      if (ev) ev.stopPropagation();
+      if (!confirm('Excluir este imóvel e suas visitas?')) return;
+      state.visitas = state.visitas.filter(v => v.imovelId !== id);
+      state.imoveis = state.imoveis.filter(i => i.id !== id);
+      saveState();
+      renderTerritory();
+      showToast('Imóvel removido.');
+    }
+
+    function openImovelVisita(imovelId) {
+      state.selectedImovelId = imovelId;
+      saveState();
+      switchTab('imovel-visita');
+    }
+
+    function renderImoveisList() {
+      const ma = state.microareas.find(m => m.id === state.selectedMaId);
+      const qd = state.quarteiroes.find(q => q.id === state.selectedQdId);
+      if (!ma || !qd) return selectQuarteiraoId(null);
+
+      document.getElementById('sub-qd-atual').textContent = `${ma.nome} • Q-${qd.numero}`;
+      document.getElementById('title-qd-atual').textContent = `Quarteirão Q-${qd.numero} - ${qd.referencia}`;
+
+      const ims = state.imoveis.filter(i => i.qdId === qd.id);
+      const banner = document.getElementById('qd-status-banner');
+      const visitados = ims.filter(i => getImovelStatus(i.id).code === 'N').length;
+      const pendentes = ims.filter(i => ['F', 'R'].includes(getImovelStatus(i.id).code)).length;
+
+      if (ims.length > 0) {
+        banner.classList.remove('hidden');
+        if (visitados === ims.length) {
+          banner.className = 'rounded-2xl p-3 border-2 border-emerald-400 bg-emerald-50 text-emerald-900 text-xs font-extrabold';
+          banner.textContent = `✓ Quarteirão concluído: ${visitados}/${ims.length} imóveis inspecionados.`;
+        } else {
+          banner.className = 'rounded-2xl p-3 border-2 border-[#dec07c] bg-[#fdf6e4] text-[#573e0f] text-xs font-extrabold';
+          banner.textContent = `Progresso: ${visitados}/${ims.length} visitado(s) • ${pendentes} pendente(s) (F/R).`;
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const container = document.getElementById('list-imoveis');
+      if (ims.length === 0) {
+        container.innerHTML = `<div class="bg-white/80 p-5 rounded-2xl border border-dashed border-[#d9c28f] text-center text-xs text-[#7c663d]">
+          Nenhum imóvel cadastrado neste quarteirão.
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = ims.map(im => {
+        const st = getImovelStatus(im.id);
+        let cardBorder = 'border-[#e6d5ad] bg-white';
+        let badgeHtml = `<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">Sem visita</span>`;
+        if (st.code === 'N') {
+          cardBorder = 'border-emerald-400 bg-emerald-50/40';
+          badgeHtml = `<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">✓ Visitado (N)</span>`;
+        } else if (st.code === 'F' || st.code === 'R') {
+          cardBorder = 'border-amber-400 bg-amber-50/50';
+          badgeHtml = `<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">⚠️ ${st.label}</span>`;
+        }
+
+        return `
+          <div onclick="openImovelVisita('${im.id}')"
+            class="p-3.5 rounded-2xl border-2 ${cardBorder} shadow-2xs cursor-pointer transition flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#f5e5b8] text-[#47320c]">Lado ${escapeHtml(im.lado)}</span>
+                ${im.sequencia ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#f3ead3] text-[#6e5830]">Seq. ${escapeHtml(im.sequencia)}</span>` : ''}
+                <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#e5f2ea] text-[#22573f]">Tipo ${escapeHtml(im.tipo)}</span>
+                ${badgeHtml}
+              </div>
+              <h5 class="text-sm font-black text-[#47320c] truncate mt-1">
+                ${escapeHtml(im.logradouro)}, Nº ${escapeHtml(im.numero)}
+              </h5>
+              ${st.lastVisit ? `<p class="text-[11px] text-[#7c663d] mt-0.5">Última visita: ${st.lastVisit.data.split('-').reverse().join('/')} (${st.lastVisit.situacao})</p>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editImovel('${im.id}', event)" class="p-1.5 rounded-lg hover:bg-amber-100 text-xs" title="Editar">✏️</button>
+              <button type="button" onclick="deleteImovel('${im.id}', event)" class="p-1.5 rounded-lg hover:bg-rose-100 text-xs" title="Excluir">🗑️</button>
+              <span class="text-lg font-black text-[#8c6419] ml-1">›</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==================== ABA DE VISITAS & BTI ==================== */
+    function renderDepositCounters() {
+      const box = document.getElementById('vis-dep-counters');
+      box.innerHTML = DEPOSIT_TYPES.map(d => {
+        const val = state.currentDeposits[d.code] || 0;
+        return `
+          <div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-xl border border-[#e6d5ad]">
+            <span class="text-xs font-bold text-[#4a3c24]">${d.label}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="adjustDeposit('${d.code}', -1)"
+                class="w-7 h-7 rounded-lg bg-[#fdfaf2] border border-[#dec07c] font-black text-sm text-[#573e0f]">−</button>
+              <span class="w-6 text-center text-xs font-black text-[#2e2414]">${val}</span>
+              <button type="button" onclick="adjustDeposit('${d.code}', 1)"
+                class="w-7 h-7 rounded-lg bg-[#347057] font-black text-sm text-white">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const total = Object.values(state.currentDeposits).reduce((a, b) => a + b, 0);
+      document.getElementById('vis-dep-total-badge').textContent = `Total: ${total}`;
+    }
+
+    function adjustDeposit(code, delta) {
+      state.currentDeposits[code] = Math.max(0, (state.currentDeposits[code] || 0) + delta);
+      renderDepositCounters();
+    }
+
+    function adjustVisitEliminados(delta) {
+      const inp = document.getElementById('vis-eliminados');
+      const cur = parseInt(inp.value || '0', 10) || 0;
+      inp.value = Math.max(0, cur + delta);
+    }
+
+    function selectVisitSituacao(sit) {
+      state.currentVisitSit = sit;
+      document.querySelectorAll('.vis-sit-btn').forEach(btn => {
+        const active = btn.dataset.vsit === sit;
+        btn.className = active
+          ? 'vis-sit-btn py-2.5 px-2 rounded-xl border-2 border-[#347057] bg-[#e5f2ea] text-[#1e3d30] font-extrabold text-xs flex flex-col items-center transition active:scale-95'
+          : 'vis-sit-btn py-2.5 px-2 rounded-xl border-2 border-[#e2cfa2] bg-[#fdfaf2] text-[#6e5830] font-extrabold text-xs flex flex-col items-center transition active:scale-95';
+      });
+
+      const isPend = sit === 'F' || sit === 'R';
+      document.getElementById('vis-pendencia-warning').classList.toggle('hidden', !isPend);
+      document.getElementById('vis-inspection-blocks').classList.toggle('hidden', isPend);
+    }
+
+    function refreshVisitFocalFlag() {
+      const gramas = parseFloat(document.getElementById('vis-gramas').value || '0') || 0;
+      const dep = parseInt(document.getElementById('vis-depositos-tratados').value || '0', 10) || 0;
+      const flag = document.getElementById('vis-focal-flag');
+      if (gramas > 0 || dep > 0) {
+        flag.textContent = `BTI: ${gramas}g (${dep} dep.)`;
+        flag.className = 'text-[11px] font-black px-2 py-0.5 rounded-md bg-[#e5f2ea] text-[#22573f] border border-[#b4d6c3]';
+      } else {
+        flag.textContent = 'Sem BTI';
+        flag.className = 'text-[11px] font-black px-2 py-0.5 rounded-md bg-white text-[#7d6943] border border-[#dec795]';
+      }
+    }
+
+    function renderVisitaTab() {
+      const fichaBox = document.getElementById('ficha-imovel-box');
+      const formCard = document.getElementById('ficha-visit-form-card');
+      const im = state.imoveis.find(i => i.id === state.selectedImovelId);
+
+      if (!im) {
+        fichaBox.innerHTML = `<p class="text-xs font-bold text-[#7c663d]">Nenhum imóvel selecionado. Escolha um imóvel na aba <strong>Território</strong> para registrar uma visita.</p>`;
+        formCard.classList.add('hidden');
+        document.getElementById('list-visitas-imovel').innerHTML = '';
+        document.getElementById('badge-visitas-count').textContent = '0 visita(s)';
+        return;
+      }
+
+      formCard.classList.remove('hidden');
+      const qd = state.quarteiroes.find(q => q.id === im.qdId);
+      const ma = qd ? state.microareas.find(m => m.id === qd.maId) : null;
+      const st = getImovelStatus(im.id);
+
+      fichaBox.innerHTML = `
+        <div class="space-y-1">
+          <p class="text-[11px] font-bold text-[#7c663d]">${ma ? escapeHtml(ma.nome) : ''} • Quarteirão Q-${qd ? escapeHtml(qd.numero) : ''}</p>
+          <h3 class="text-base font-black text-[#47320c]">${escapeHtml(im.logradouro)}, Nº ${escapeHtml(im.numero)}</h3>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-[#f5e5b8] text-[#573e0f]">Lado ${escapeHtml(im.lado)}</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-[#e5f2ea] text-[#22573f]">Tipo ${escapeHtml(im.tipo)}</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-slate-100 text-slate-700">${st.label}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('vis-agente').value = state.config.agente;
+      if (!document.getElementById('vis-data').value) {
+        document.getElementById('vis-data').value = todayISO();
+      }
+      renderDepositCounters();
+      selectVisitSituacao(state.currentVisitSit || 'N');
+      refreshVisitFocalFlag();
+
+      const visitas = state.visitas
+        .filter(v => v.imovelId === im.id)
+        .sort((a, b) => (b.data + b.createdAt).localeCompare(a.data + a.createdAt));
+
+      document.getElementById('badge-visitas-count').textContent = `${visitas.length} visita(s)`;
+      const listBox = document.getElementById('list-visitas-imovel');
+
+      if (visitas.length === 0) {
+        listBox.innerHTML = `<p class="text-xs text-[#7c663d] text-center py-3">Nenhuma visita registrada para este imóvel ainda.</p>`;
+      } else {
+        listBox.innerHTML = visitas.map(v => {
+          const depTot = Object.values(v.depositos || {}).reduce((a, b) => a + b, 0);
+          return `
+            <div class="p-3 rounded-xl bg-[#fdfaf2] border border-[#e6d5ad] space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-[#47320c]">
+                  ${v.data.split('-').reverse().join('/')} • Situação: ${v.situacao}
+                </span>
+                <button type="button" onclick="deleteVisita('${v.id}')" class="text-xs text-rose-700 font-bold">Excluir</button>
+              </div>
+              <p class="text-[11px] font-semibold text-[#6e5830]">Agente: ${escapeHtml(v.agente)} • Ciclo ${v.ciclo || state.config.ciclo}</p>
+              ${v.situacao === 'N' ? `
+                <p class="text-[11px] font-bold text-[#22573f]">
+                  Inspecionados: ${depTot} • Eliminados: ${v.eliminados || 0} • BTI: ${v.btiGramas || 0}g (${v.btiDepositos || 0} dep.)
+                </p>
+              ` : ''}
+              ${v.obs ? `<p class="text-[11px] italic text-[#7c663d]">"${escapeHtml(v.obs)}"</p>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function handleSaveVisita(e) {
+      e.preventDefault();
+      if (!state.selectedImovelId) return;
+
+      const agente = document.getElementById('vis-agente').value.trim() || state.config.agente;
+      const data = document.getElementById('vis-data').value || todayISO();
+      const situacao = state.currentVisitSit || 'N';
+      const isNormal = situacao === 'N';
+
+      const visita = {
+        id: uid('vis'),
+        imovelId: state.selectedImovelId,
+        agente,
+        data,
+        ciclo: state.config.ciclo,
+        semana: state.config.semana,
+        situacao,
+        depositos: isNormal ? { ...state.currentDeposits } : {},
+        eliminados: isNormal ? (parseInt(document.getElementById('vis-eliminados').value || '0', 10) || 0) : 0,
+        btiGramas: isNormal ? (parseFloat(document.getElementById('vis-gramas').value || '0') || 0) : 0,
+        btiDepositos: isNormal ? (parseInt(document.getElementById('vis-depositos-tratados').value || '0', 10) || 0) : 0,
+        obs: isNormal ? document.getElementById('vis-obs').value.trim() : '',
+        createdAt: new Date().toISOString()
+      };
+
+      state.visitas.push(visita);
+      state.currentDeposits = { A1: 0, A2: 0, B: 0, C: 0, D1: 0, D2: 0, E: 0 };
+      document.getElementById('vis-eliminados').value = '0';
+      document.getElementById('vis-gramas').value = '';
+      document.getElementById('vis-depositos-tratados').value = '0';
+      document.getElementById('vis-obs').value = '';
+      selectVisitSituacao('N');
+
+      saveState();
+      renderVisitaTab();
+      showToast('Visita salva com sucesso!');
+    }
+
+    function deleteVisita(id) {
+      if (!confirm('Excluir este registro de visita?')) return;
+      state.visitas = state.visitas.filter(v => v.id !== id);
+      saveState();
+      renderVisitaTab();
+      showToast('Visita removida.');
+    }
+
+    /* ==================== ABA DE RESUMO & EXPORTAÇÃO CSV ==================== */
+    function renderResumoTab() {
+      const totalVisitas = state.visitas.length;
+      const normais = state.visitas.filter(v => v.situacao === 'N').length;
+      const fechados = state.visitas.filter(v => v.situacao === 'F').length;
+      const recusados = state.visitas.filter(v => v.situacao === 'R').length;
+      const eliminados = state.visitas.reduce((acc, v) => acc + (v.eliminados || 0), 0);
+      const btiTotal = state.visitas.reduce((acc, v) => acc + (v.btiGramas || 0), 0);
+
+      const cards = [
+        { label: 'Total de Visitas', val: totalVisitas, bg: 'bg-[#fdfaf2]' },
+        { label: 'Inspecionados (N)', val: normais, bg: 'bg-[#edf6f1]' },
+        { label: 'Fechados (F)', val: fechados, bg: 'bg-amber-50' },
+        { label: 'Recusados (R)', val: recusados, bg: 'bg-rose-50' },
+        { label: 'Depósitos Eliminados', val: eliminados, bg: 'bg-[#edf6f1]' },
+        { label: 'BTI Aplicado (g)', val: btiTotal.toFixed(1) + ' g', bg: 'bg-[#fdf6e4]' }
+      ];
+
+      document.getElementById('resumo-cards').innerHTML = cards.map(c => `
+        <div class="${c.bg} p-3 rounded-2xl border border-[#e6d5ad]">
+          <span class="text-[11px] font-bold text-[#6e5830] block">${c.label}</span>
+          <span class="text-lg font-black text-[#47320c]">${c.val}</span>
+        </div>
+      `).join('');
+    }
+
+    function exportResumoCSV() {
+      if (state.visitas.length === 0) {
+        showToast('Nenhuma visita registrada para exportar.');
+        return;
+      }
+      const headers = ['Data', 'Agente', 'Ciclo', 'Semana', 'Microarea', 'Quarteirao', 'Logradouro', 'Numero', 'Tipo', 'Situacao', 'Eliminados', 'BTI_Gramas', 'BTI_Depositos', 'Obs'];
+      const rows = state.visitas.map(v => {
+        const im = state.imoveis.find(i => i.id === v.imovelId) || {};
+        const qd = state.quarteiroes.find(q => q.id === im.qdId) || {};
+        const ma = state.microareas.find(m => m.id === qd.maId) || {};
+        return [
+          v.data, v.agente, v.ciclo, v.semana,
+          ma.nome || '', qd.numero || '', im.logradouro || '', im.numero || '', im.tipo || '',
+          v.situacao, v.eliminados || 0, v.btiGramas || 0, v.btiDepositos || 0,
+          (v.obs || '').replace(/;/g, ',')
+        ].join(';');
+      });
+
+      const csv = '﻿' + [headers.join(';'), ...rows].join('
+');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pncd_campo_pb_ciclo_${state.config.ciclo}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Arquivo CSV exportado!');
+    }
+
+    /* ==================== DADOS DE EXEMPLO PASTOS BONS ==================== */
+    function loadSamplePastosBonsData() {
+      if (state.microareas.length > 0 && !confirm('Adicionar dados de exemplo de Pastos Bons aos registros atuais?')) {
+        return;
+      }
+      const maId = uid('ma');
+      const qdId = uid('qd');
+      const im1 = uid('im');
+      const im2 = uid('im');
+
+      state.microareas.push({
+        id: maId,
+        nome: 'Microárea 01 - Centro',
+        localidade: 'Centro • Pastos Bons - MA',
+        obs: 'Praça da Matriz e ruas centrais'
+      });
+
+      state.quarteiroes.push({
+        id: qdId,
+        maId,
+        numero: '01',
+        referencia: 'Quadra da Matriz • Zona Urbana'
+      });
+
+      state.imoveis.push(
+        { id: im1, qdId, lado: '1', sequencia: '1', logradouro: 'Rua Coronel José Bento', numero: '105', tipo: 'R' },
+        { id: im2, qdId, lado: '1', sequencia: '2', logradouro: 'Rua Coronel José Bento', numero: '118', tipo: 'C' }
+      );
+
+      state.selectedMaId = maId;
+      state.selectedQdId = qdId;
+      saveState();
+      renderTerritory();
+      showToast('Exemplo de Pastos Bons carregado!');
+    }
+
+    function askClearTerritoryData() {
+      if (!confirm('Apagar todas as microáreas, quarteirões, imóveis e visitas salvos neste aparelho?')) return;
+      state.microareas = [];
+      state.quarteiroes = [];
+      state.imoveis = [];
+      state.visitas = [];
+      state.selectedMaId = null;
+      state.selectedQdId = null;
+      state.selectedImovelId = null;
+      saveState();
+      renderTerritory();
+      showToast('Todos os dados locais foram limpos.');
+    }
+
+    /* ==================== INICIALIZAÇÃO ==================== */
+    function initApp() {
+      loadState();
+      renderHeader();
+      selectImovelTipo('R');
+      renderTerritory();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
